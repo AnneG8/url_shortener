@@ -27,10 +27,10 @@ async def lifespan(app: FastAPI):
     logger.info('Shutting down application')
 
 
-app = FastAPI(title="URL Shortener", lifespan=lifespan)
+app = FastAPI(title='URL Shortener', lifespan=lifespan)
 
 
-@app.post("/shorten", response_model=ShortenResponse)
+@app.post('/shorten', response_model=ShortenResponse)
 def shorten_url(payload: ShortenRequest) -> ShortenResponse:
     logger.debug('Received URL to shorten: %s', payload.url)
 
@@ -45,7 +45,7 @@ def shorten_url(payload: ShortenRequest) -> ShortenResponse:
         )
 
     insert_url(code, str(payload.url))
-    short_url = f"{settings.BASE_URL}/{code}"
+    short_url = f'{settings.BASE_URL}/{code}'
 
     logger.info('Created short URL')
     logger.debug('Created short URL: %s -> %s', short_url, payload.url)
@@ -53,7 +53,7 @@ def shorten_url(payload: ShortenRequest) -> ShortenResponse:
     return ShortenResponse(short_url=short_url)
 
 
-@app.get("/{code}")
+@app.get('/{code}')
 def redirect(code: str) -> RedirectResponse:
     logger.debug('Redirect requested for code: %s', code)
 
@@ -61,7 +61,7 @@ def redirect(code: str) -> RedirectResponse:
 
     if original_url is None:
         logger.warning('Short code not found: %s', code)
-        raise HTTPException(status_code=404, detail="URL not found")
+        raise HTTPException(status_code=404, detail='URL not found')
 
     logger.info('Redirecting short code %s', code)
     return RedirectResponse(url=original_url)

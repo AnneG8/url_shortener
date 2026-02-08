@@ -2,7 +2,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-DB_PATH = Path("db.sqlite3")
+DB_PATH = Path('db.sqlite3')
 
 
 def get_connection() -> sqlite3.Connection:
@@ -28,7 +28,7 @@ def code_exists(code: str) -> bool:
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT 1 FROM urls WHERE code = ?",
+            'SELECT 1 FROM urls WHERE code = ?',
             (code,),
         )
         return cursor.fetchone() is not None
@@ -50,7 +50,7 @@ def get_url_by_code(code: str) -> str | None:
     with get_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT original_url FROM urls WHERE code = ?",
+            'SELECT original_url FROM urls WHERE code = ?',
             (code,),
         )
         row = cursor.fetchone()
