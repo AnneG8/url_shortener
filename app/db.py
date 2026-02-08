@@ -21,3 +21,13 @@ def init_db() -> None:
             )
             """
         )
+
+
+def code_exists(code: str) -> bool:
+    with get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT 1 FROM urls WHERE code = ?",
+            (code,),
+        )
+        return cursor.fetchone() is not None
